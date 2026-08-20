@@ -39,10 +39,35 @@ function renderBoard(G) {
   }
 }
 
+function renderRecap(g) {
+  const el = $("go-recap");
+  if (!g || !g.win_line || !g.win_line.length) {
+    el.hidden = true;
+    el.textContent = "";
+    return;
+  }
+  el.hidden = false;
+  el.textContent = "";
+  const winSet = new Set(g.win_line.map(([c, r]) => c + ":" + r));
+  for (let c = 0; c < 7; c++) {
+    const col = document.createElement("div");
+    col.className = "c4-col";
+    for (let r = 0; r < 6; r++) {
+      const cell = document.createElement("div");
+      const v = g.cols[c][r];
+      cell.className = "c4-cell " + (v || "empty");
+      if (v && winSet.has(c + ":" + r)) cell.classList.add("winline");
+      col.appendChild(cell);
+    }
+    el.appendChild(col);
+  }
+}
+
 DuelGame({
   wsPath: "/games/connect4/ws",
   title: "Connect Four", icon: "🔴",
   colors: { r: { name: "Red", icon: "🔴" }, y: { name: "Yellow", icon: "🟡" } },
   renderBoard,
   onMoved(G, fx) { G.SFX.place(); },
+  onState(G) { renderRecap(G.game()); },
 });

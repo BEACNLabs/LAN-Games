@@ -30,3 +30,19 @@
 .c4-cell.winline { outline: 3px solid #fff; outline-offset: -1px;
                    animation: winpulse 0.8s ease infinite alternate; }
 @keyframes winpulse { from { filter: brightness(1); } to { filter: brightness(1.5); } }
+
+/* result-modal recap — the board is hidden behind the gameover overlay the
+   instant someone wins, so the live win_line pulse on #board is never seen;
+   this is a frozen copy of the final board so the four-in-a-row is provable. */
+.c4-recap {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 3px;
+  width: min(78vw, 260px);
+  margin: 2px auto 16px;
+  padding: 8px 6px;
+  background: linear-gradient(160deg, #1c2745, #141c33);
+  border: 1px solid var(--violet);
+  border-radius: 12px;
+}
+.c4-recap .c4-col { display: flex; flex-direction: column-reverse; gap: 3px; }
